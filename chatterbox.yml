@@ -1,0 +1,16 @@
+name: chatterbox
+channels:
+  - pytorch
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.12
+  - pytorch
+  - pytorch-cuda=12.1
+  - torchaudio
+  - numpy
+  - tqdm
+  - psutil
+  - pip
+  - pip:
+    - chatterbox

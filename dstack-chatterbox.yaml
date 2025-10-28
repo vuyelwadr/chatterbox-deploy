@@ -1,0 +1,24 @@
+name: chatterbox
+type: task
+env:
+  type: conda
+  file: chatterbox.yml
+resources:
+  gpu:
+    # name: RTX3070
+    # name: RTX3090
+    count: 1
+    # compute_capability: 8.5
+# max_price: 0.1
+spot_policy: spot
+commands:
+  - python audioChunkedChatterboxGPU.py ${args}
+
+# HOW TO USE:
+# 1. Run with: dstack apply -f dstack-chatterbox.yaml -- chatterbox_optimized.log
+#    This uses the GPU version: audioChunkedChatterboxGPU.py
+#    (if you don't specify --output, it will create output in "{filename}_output" directory)
+# 2. When completed, check job status with: dstack ps
+# 3. Download outputs using: dstack cp PROFILE_ID:/path/to/remote/file /local/destination
+#    For example: dstack cp chatterbox:/workspace/*.wav ./outputs/
+# 4. For logs, use: dstack logs PROFILE_ID
